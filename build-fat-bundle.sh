@@ -95,12 +95,12 @@ echo "       Guava $GUAVA_VERSION"
 # failureaccess transitive dep — pin to 1.0.3 (Guava 33.5 default; safe for 32-34)
 FAILUREACCESS_VERSION="1.0.3"
 
-for spec in "guava:guava:${GUAVA_VERSION}-jre" "guava:failureaccess:${FAILUREACCESS_VERSION}"; do
-	IFS=":" read -r group artifact ver <<<"$spec"
+for spec in "guava:${GUAVA_VERSION}" "failureaccess:${FAILUREACCESS_VERSION}"; do
+	IFS=":" read -r artifact ver <<<"$spec"
 	jar="${artifact}-${ver}.jar"
 	dest="$ASSEMBLY/lib/$jar"
-	url="$CENTRAL/com/google/${group}/${artifact}/${ver}/$jar"
-	cached="$M2_REPO/com/google/${group}/${artifact}/${ver}/$jar"
+	url="$CENTRAL/com/google/guava/${artifact}/${ver}/$jar"
+	cached="$M2_REPO/com/google/guava/${artifact}/${ver}/$jar"
 	if [ -f "$cached" ]; then
 		cp "$cached" "$dest"
 	else
@@ -129,7 +129,7 @@ lib_jars = [
 	f"com.ibm.wala.core-{wala_v}.jar",
 	f"com.ibm.wala.shrike-{wala_v}.jar",
 	f"com.ibm.wala.util-{wala_v}.jar",
-	f"guava-{guava_v}-jre.jar",
+	f"guava-{guava_v}.jar",
 	f"failureaccess-{fa_v}.jar",
 ]
 bundle_classpath = "." + "".join("," + f"lib/{j}" for j in lib_jars)
